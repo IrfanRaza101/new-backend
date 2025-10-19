@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthMate - Complete API Tester</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heartbeat"></i> HealthMate Complete API Tester</h1>
+            <p>Test All Backend APIs Without Authentication</p>
+            <div class="server-status">
+                <span class="status-indicator online"></span>
+                <span>Server Status: <span class="status-online">Online</span></span>
+            </div>
+        </header>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="btn btn-info" id="testAllBtn">
+                <i class="fas fa-play-circle"></i> Test All Endpoints
+            </button>
+            <button class="btn btn-warning" id="clearAllBtn">
+                <i class="fas fa-trash"></i> Clear Results
+            </button>
+            <button class="btn btn-secondary" id="exportBtn">
+                <i class="fas fa-download"></i> Export Results
+            </button>
+        </div>
+
+        <!-- API Testing Grid -->
+        <div class="api-grid">
+            <!-- Health Check -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-heartbeat"></i> Health Check</h3>
+                    <span class="endpoint-badge">GET /health</span>
+                </div>
+                <div class="api-body">
+                    <p>Test server health and basic connectivity</p>
+                    <button class="btn btn-success" id="testHealthBtn">
+                        <i class="fas fa-check-circle"></i> Test Health
+                    </button>
+                </div>
+                <div class="result" id="healthResult"></div>
+            </div>
+
+            <!-- Authentication Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-user-shield"></i> Authentication</h3>
+                    <span class="endpoint-badge">POST /api/auth/*</span>
+                </div>
+                <div class="api-body">
+                    <div class="form-group">
+                        <label>Test User Email:</label>
+                        <input type="email" id="testEmail" value="test@example.com" placeholder="Enter test email">
+                    </div>
+                    <div class="form-group">
+                        <label>Test Password:</label>
+                        <input type="password" id="testPassword" value="Test123" placeholder="Enter test password">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="testRegisterBtn">
+                            <i class="fas fa-user-plus"></i> Test Register
+                        </button>
+                        <button class="btn btn-info" id="testLoginBtn">
+                            <i class="fas fa-sign-in-alt"></i> Test Login
+                        </button>
+                    </div>
+                </div>
+                <div class="result" id="authResult"></div>
+            </div>
+
+            <!-- File Upload Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> File Upload</h3>
+                    <span class="endpoint-badge">POST /api/files/upload</span>
+                </div>
+                <div class="api-body">
+                    <div class="form-group">
+                        <label>Select Test File:</label>
+                        <input type="file" id="testFile" accept=".pdf,.jpg,.jpeg,.png,.txt">
+                    </div>
+                    <div class="form-group">
+                        <label>Or Create Test File:</label>
+                        <button class="btn btn-secondary" id="createFileBtn">
+                            <i class="fas fa-file-plus"></i> Create Test File
+                        </button>
+                    </div>
+                    <button class="btn btn-success" id="testUploadBtn">
+                        <i class="fas fa-upload"></i> Test Upload
+                    </button>
+                </div>
+                <div class="result" id="fileResult"></div>
+            </div>
+
+            <!-- Vitals Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-chart-line"></i> Vitals Management</h3>
+                    <span class="endpoint-badge">POST/GET /api/vitals</span>
+                </div>
+                <div class="api-body">
+                    <div class="vitals-grid">
+                        <div class="form-group">
+                            <label>Blood Pressure:</label>
+                            <input type="text" id="testBP" value="120/80" placeholder="120/80">
+                        </div>
+                        <div class="form-group">
+                            <label>Heart Rate:</label>
+                            <input type="number" id="testHR" value="72" placeholder="72">
+                        </div>
+                        <div class="form-group">
+                            <label>Temperature (°C):</label>
+                            <input type="number" id="testTemp" value="36.5" step="0.1" placeholder="36.5">
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg):</label>
+                            <input type="number" id="testWeight" value="70" step="0.1" placeholder="70">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="testAddVitalsBtn">
+                            <i class="fas fa-plus"></i> Add Vitals
+                        </button>
+                        <button class="btn btn-info" id="testGetVitalsBtn">
+                            <i class="fas fa-list"></i> Get Vitals
+                        </button>
+                        <button class="btn btn-warning" id="generateVitalsBtn">
+                            <i class="fas fa-random"></i> Random Data
+                        </button>
+                    </div>
+                </div>
+                <div class="result" id="vitalsResult"></div>
+            </div>
+
+            <!-- AI Insights Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-brain"></i> AI Insights</h3>
+                    <span class="endpoint-badge">GET /api/ai/insights</span>
+                </div>
+                <div class="api-body">
+                    <p>Test AI analysis and insights generation</p>
+                    <button class="btn btn-warning" id="testAIBtn">
+                        <i class="fas fa-magic"></i> Test AI Insights
+                    </button>
+                </div>
+                <div class="result" id="aiResult"></div>
+            </div>
+
+            <!-- Database Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-database"></i> Database Connection</h3>
+                    <span class="endpoint-badge">Various Endpoints</span>
+                </div>
+                <div class="api-body">
+                    <p>Test database connectivity and operations</p>
+                    <button class="btn btn-info" id="testDBBtn">
+                        <i class="fas fa-plug"></i> Test DB Connection
+                    </button>
+                </div>
+                <div class="result" id="dbResult"></div>
+            </div>
+
+            <!-- Error Handling Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Error Handling</h3>
+                    <span class="endpoint-badge">Various Invalid Endpoints</span>
+                </div>
+                <div class="api-body">
+                    <div class="button-group">
+                        <button class="btn btn-danger" id="test404Btn">
+                            <i class="fas fa-times"></i> Test 404
+                        </button>
+                        <button class="btn btn-danger" id="test500Btn">
+                            <i class="fas fa-bomb"></i> Test 500
+                        </button>
+                        <button class="btn btn-danger" id="testValidationBtn">
+                            <i class="fas fa-exclamation"></i> Test Validation
+                        </button>
+                    </div>
+                </div>
+                <div class="result" id="errorResult"></div>
+            </div>
+
+            <!-- Security Test -->
+            <div class="api-card">
+                <div class="api-header">
+                    <h3><i class="fas fa-shield-alt"></i> Security Features</h3>
+                    <span class="endpoint-badge">Security Headers & CORS</span>
+                </div>
+                <div class="api-body">
+                    <p>Test security headers, CORS, and rate limiting</p>
+                    <button class="btn btn-warning" id="testSecurityBtn">
+                        <i class="fas fa-lock"></i> Test Security
+                    </button>
+                </div>
+                <div class="result" id="securityResult"></div>
+            </div>
+        </div>
+
+        <!-- Response Display -->
+        <div class="response-section">
+            <div class="response-header">
+                <h4><i class="fas fa-terminal"></i> Live API Response</h4>
+                <div class="response-controls">
+                    <button class="btn btn-sm btn-secondary" id="clearResponseBtn">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                    <button class="btn btn-sm btn-info" id="copyResponseBtn">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+            <pre id="responseDisplay">Ready to test APIs...</pre>
+        </div>
+
+        <!-- Test Summary -->
+        <div class="test-summary">
+            <h4><i class="fas fa-chart-bar"></i> Test Summary</h4>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Tests:</span>
+                    <span class="stat-value" id="totalTests">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Passed:</span>
+                    <span class="stat-value success" id="passedTests">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Failed:</span>
+                    <span class="stat-value error" id="failedTests">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Success Rate:</span>
+                    <span class="stat-value" id="successRate">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
